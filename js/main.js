@@ -158,7 +158,7 @@ function initEstimateCalculator() {
         `• Tahmini Hesaplama: ₺${estimatedLow.toLocaleString('tr-TR')} - ₺${estimatedHigh.toLocaleString('tr-TR')}\n\n` +
         `Detaylı keşif ve net teklif için görüşebilir miyiz?`
       );
-      whatsappQuoteBtn.href = `https://wa.me/905320000000?text=${textMessage}`;
+      whatsappQuoteBtn.href = `https://wa.me/905326858490?text=${textMessage}`;
     }
   };
 
@@ -407,7 +407,7 @@ function initContactForm() {
           (location ? `• Lokasyon: ${location}\n` : '') +
           `• Mesaj: ${message}`
         );
-        window.open(`https://wa.me/905320000000?text=${waMsg}`, '_blank');
+        window.open(`https://wa.me/905326858490?text=${waMsg}`, '_blank');
       }
 
       form.reset();
