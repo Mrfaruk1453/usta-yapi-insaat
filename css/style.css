@@ -316,6 +316,127 @@ ul {
   width: auto;
 }
 
+/* --- Mert Çatı Animated Inline Brand Logo --- */
+.mert-logo-svg {
+  height: 48px;
+  width: auto;
+  display: block;
+  overflow: visible;
+}
+
+.footer-brand .mert-logo-svg {
+  height: 44px;
+}
+
+.mert-logo-animated .mc-guide {
+  stroke: #F59E0B;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: mcGuideDraw 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards,
+             mcFadeOut 0.3s ease 1.9s forwards;
+}
+
+.mert-logo-animated .mc-plumb-group {
+  transform-origin: 50px 21px;
+  opacity: 0;
+  animation: mcPlumbDrop 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards,
+             mcPlumbSwing 1.45s ease-in-out 0.75s forwards;
+}
+
+.mert-logo-animated .mc-col-left {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  animation: mcColRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+}
+
+.mert-logo-animated .mc-col-right {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  animation: mcColRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1.18s forwards;
+}
+
+.mert-logo-animated .mc-m-bridge {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: mcBridgeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) 1.45s forwards;
+}
+
+.mert-logo-animated .mc-roof-left {
+  opacity: 0;
+  transform: translate(-10px, -8px);
+  animation: mcRoofSnap 0.42s cubic-bezier(0.22, 1, 0.36, 1) 1.65s forwards;
+}
+
+.mert-logo-animated .mc-roof-right {
+  opacity: 0;
+  transform: translate(10px, -8px);
+  animation: mcRoofSnap 0.42s cubic-bezier(0.22, 1, 0.36, 1) 1.82s forwards;
+}
+
+.mert-logo-animated .mc-sheen {
+  transform: translateX(-110px);
+  animation: mcSheenSweep 0.75s ease-in-out 2.25s forwards;
+}
+
+.mert-logo-animated .mc-wordmark {
+  transform: translateY(62px);
+  opacity: 0;
+  animation: mcWordRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 2.1s forwards;
+}
+
+@keyframes mcGuideDraw { to { stroke-dashoffset: 0; } }
+@keyframes mcFadeOut { to { opacity: 0; } }
+@keyframes mcPlumbDrop {
+  0% { opacity: 0; transform: translateY(-10px) rotate(14deg); }
+  100% { opacity: 1; transform: translateY(0) rotate(14deg); }
+}
+@keyframes mcPlumbSwing {
+  0%   { transform: rotate(14deg); }
+  28%  { transform: rotate(-10deg); }
+  54%  { transform: rotate(5deg); }
+  76%  { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes mcColRise { to { transform: scaleY(1); } }
+@keyframes mcBridgeIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes mcRoofSnap { to { opacity: 1; transform: translate(0, 0); } }
+@keyframes mcSheenSweep {
+  0%   { transform: translateX(-110px); }
+  100% { transform: translateX(130px); }
+}
+@keyframes mcWordRise {
+  0%   { transform: translateY(62px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .mert-logo-svg {
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mert-logo-animated .mc-guide { animation: none; opacity: 0; }
+  .mert-logo-animated .mc-plumb-group,
+  .mert-logo-animated .mc-col-left,
+  .mert-logo-animated .mc-col-right,
+  .mert-logo-animated .mc-m-bridge,
+  .mert-logo-animated .mc-roof-left,
+  .mert-logo-animated .mc-roof-right,
+  .mert-logo-animated .mc-wordmark {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .mert-logo-animated .mc-sheen { animation: none; opacity: 0; }
+}
+
 .nav-menu {
   display: flex;
   align-items: center;
