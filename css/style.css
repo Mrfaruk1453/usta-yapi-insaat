@@ -316,46 +316,39 @@ ul {
   width: auto;
 }
 
-/* --- Mert Çatı Looping Video Logo --- */
+/* --- Mert Çatı Transparent Looping Video Logo --- */
 .logo-video-wrapper {
   position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 225px;
-  height: 60px;
-  overflow: hidden;
-  mix-blend-mode: lighten;
+  justify-content: flex-start;
+  background: transparent;
+  overflow: visible;
 }
 
 .logo-video {
-  width: 340px;
-  height: 191px;
-  max-width: none;
-  object-fit: cover;
-  object-position: center 49%;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
   pointer-events: none;
+}
+
+.logo-canvas {
   display: block;
-}
-
-.footer-brand .logo-video-wrapper {
-  width: 210px;
   height: 56px;
+  width: auto;
+  background: transparent;
+  pointer-events: none;
 }
 
-.footer-brand .logo-video {
-  width: 318px;
-  height: 179px;
+.footer-brand .logo-canvas {
+  height: 52px;
 }
 
 @media (max-width: 768px) {
-  .logo-video-wrapper {
-    width: 175px;
-    height: 48px;
-  }
-  .logo-video {
-    width: 265px;
-    height: 149px;
+  .logo-canvas {
+    height: 44px;
   }
 }
 

@@ -5,6 +5,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initTransparentVideoLogos();
   initNavbar();
   initCounters();
   initEstimateCalculator();
@@ -15,6 +16,103 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollTop();
   initModalLightbox();
 });
+
+/* ==========================================================================
+   0. Transparent Background Looping Video Logo (Canvas Chroma-Key)
+   ========================================================================== */
+function initTransparentVideoLogos() {
+  const wrappers = document.querySelectorAll('.logo-video-wrapper');
+  if (!wrappers.length) return;
+
+  const CW = 440;
+  const CH = 120;
+
+  wrappers.forEach((wrapper) => {
+    const video = wrapper.querySelector('video.logo-video');
+    if (!video) return;
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'logo-canvas';
+    canvas.width = CW;
+    canvas.height = CH;
+    canvas.setAttribute('aria-label', 'Mert Çatı Animasyonlu Logo');
+    wrapper.appendChild(canvas);
+
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+
+    const renderFrame = () => {
+      if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0) {
+        const vw = video.videoWidth;
+        const vh = video.videoHeight;
+
+        // Logonun bulunduğu merkezi alanı kırp (boş kenarları at)
+        const sx = vw * 0.15;
+        const sy = vh * 0.32;
+        const sw = vw * 0.70;
+        const sh = vh * 0.34;
+
+        ctx.clearRect(0, 0, CW, CH);
+        ctx.drawImage(video, sx, sy, sw, sh, 0, 0, CW, CH);
+
+        try {
+          const frame = ctx.getImageData(0, 0, CW, CH);
+          const data = frame.data;
+
+          // Sol üst köşeden videonun koyu arka plan rengini canlı örnekle
+          const bgR = data[0];
+          const bgG = data[1];
+          const bgB = data[2];
+
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+
+            // Beyaz (MERT / M) ve amber (ÇATI / Çatı / Çekül) piksellerinin
+            // koyu lacivert arka plandan R ve G kanallarında keskin ayrımı
+            const dr = r - bgR;
+            const dg = g - bgG;
+            const db = b - bgB;
+            const diff = Math.max(dr, dg, db * 0.45);
+
+            if (diff <= 14) {
+              data[i + 3] = 0;
+            } else if (diff < 72) {
+              const alpha = (diff - 14) / 58;
+              data[i + 3] = Math.round(alpha * 255);
+              // Kenarlardaki koyu arka plan karışımını temizle
+              data[i] = Math.min(255, Math.max(0, Math.round((r - bgR * (1 - alpha)) / alpha)));
+              data[i + 1] = Math.min(255, Math.max(0, Math.round((g - bgG * (1 - alpha)) / alpha)));
+              data[i + 2] = Math.min(255, Math.max(0, Math.round((b - bgB * (1 - alpha)) / alpha)));
+            }
+          }
+
+          ctx.putImageData(frame, 0, 0);
+        } catch {
+          // Cross-origin veya dosya protokolü kısıtında sessizce devam et
+        }
+      }
+
+      if (typeof video.requestVideoFrameCallback === 'function') {
+        video.requestVideoFrameCallback(renderFrame);
+      } else {
+        requestAnimationFrame(renderFrame);
+      }
+    };
+
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.play().catch(() => {});
+
+    if (typeof video.requestVideoFrameCallback === 'function') {
+      video.requestVideoFrameCallback(renderFrame);
+    } else {
+      requestAnimationFrame(renderFrame);
+    }
+  });
+}
 
 /* ==========================================================================
    1. Navigation & Mobile Menu
