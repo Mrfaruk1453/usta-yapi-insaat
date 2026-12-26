@@ -1,6 +1,6 @@
 # MERT ÇATI | İnşaat, Mimarlık, Çatı & Tavan Taşeronluk Web Sitesi
 
-🌐 **Canlı Site (Vercel):** https://usta-yapi-insaat.vercel.app
+🌐 **Canlı Site (Vercel):** https://mert-cati.vercel.app
 
 Modern, kurumsal, tam duyarlı (responsive) ve SEO uyumlu İnşaat & Mimarlık web sitesi. 
 Bu proje, **30 yıllık sahadan gelen çatı ve asma tavan ustalığı geleneğini**, kurumsal inşaat taşeronluğu ve modern mimari taahhüt vizyonuyla buluşturan profesyonel bir vitrin olarak tasarlanmıştır.

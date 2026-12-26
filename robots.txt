@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://usta-yapi-insaat.vercel.app/sitemap.xml
+Sitemap: https://mert-cati.vercel.app/sitemap.xml
