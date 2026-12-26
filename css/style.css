@@ -316,6 +316,50 @@ ul {
   width: auto;
 }
 
+/* --- Mert Çatı Looping Video Logo --- */
+.logo-video-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 225px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.logo-video {
+  width: 340px;
+  height: 191px;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 49%;
+  pointer-events: none;
+  mix-blend-mode: lighten;
+  display: block;
+}
+
+.footer-brand .logo-video-wrapper {
+  width: 210px;
+  height: 56px;
+}
+
+.footer-brand .logo-video {
+  width: 318px;
+  height: 179px;
+}
+
+@media (max-width: 768px) {
+  .logo-video-wrapper {
+    width: 175px;
+    height: 48px;
+  }
+  .logo-video {
+    width: 265px;
+    height: 149px;
+  }
+}
+
 /* --- Mert Çatı Animated Inline Brand Logo --- */
 .mert-logo-svg {
   height: 48px;
