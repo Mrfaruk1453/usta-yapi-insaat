@@ -1,4 +1,4 @@
-# USTA YAPI | İnşaat, Mimarlık, Çatı & Tavan Taşeronluk Web Sitesi
+# MERT ÇATI | İnşaat, Mimarlık, Çatı & Tavan Taşeronluk Web Sitesi
 
 🌐 **Canlı Site (Vercel):** https://usta-yapi-insaat.vercel.app
 
@@ -78,4 +78,4 @@ Herhangi bir kurulum veya ek paket gerektirmez! Tamamen saf, yüksek performansl
 
 1. **Telefon Numarası:** `0532 000 00 00` yerine babanızın gerçek telefon numarasını yazabilirsiniz.
 2. **WhatsApp Bağlantısı:** `https://wa.me/905320000000` kısmındaki numarayı babanızın WhatsApp numarasıyla güncelleyebilirsiniz.
-3. **Firma İsmi:** Varsayılan olarak *"USTA YAPI İNŞAAT & MİMARİ TAAHHÜT"* kullanılmıştır; dilerseniz ailenizin soyadıyla (Örn: *KAYA YAPI*, *YILMAZ ÇATI & İNŞAAT*) kolayca değiştirebilirsiniz.
+3. **Firma İsmi:** *"MERT ÇATI İNŞAAT & MİMARİ TAAHHÜT"* olarak yapılandırılmıştır.

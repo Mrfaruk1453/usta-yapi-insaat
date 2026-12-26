@@ -1,5 +1,5 @@
 /**
- * USTA YAPI İNŞAAT & MİMARİ TAAHHÜT
+ * MERT ÇATI İNŞAAT & MİMARİ TAAHHÜT
  * Yerel Sunucu & Google reCAPTCHA v2 Sunucu Tarafı (Backend) Doğrulama
  *
  * Çalıştırma: node server.js
@@ -276,7 +276,7 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, '127.0.0.1', () => {
   console.log('====================================================');
-  console.log(' USTA YAPI Web Sunucusu & reCAPTCHA Backend Hazır!');
+  console.log(' MERT ÇATI Web Sunucusu & reCAPTCHA Backend Hazır!');
   console.log(` Adres:     http://localhost:${PORT}`);
   console.log(` reCAPTCHA: ${RECAPTCHA_SECRET_KEY ? 'Gizli Anahtar Yüklendi ✓' : 'EKSİK ✗'}`);
   console.log(' Durdurmak için: Ctrl + C');

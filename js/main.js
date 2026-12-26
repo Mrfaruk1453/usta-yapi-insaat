@@ -1,5 +1,5 @@
 /**
- * USTA YAPI İNŞAAT & MİMARİ TAAHHÜT
+ * MERT ÇATI İNŞAAT & MİMARİ TAAHHÜT
  * Main JavaScript Application File
  * Modern interactive features, smooth UI transitions, calculators, and portfolio filters.
  */
@@ -151,7 +151,7 @@ function initEstimateCalculator() {
       const serviceName = serviceSelect.options[serviceSelect.selectedIndex].text;
       const qualityName = qualitySelect ? qualitySelect.options[qualitySelect.selectedIndex].text : '';
       const textMessage = encodeURIComponent(
-        `Merhaba Usta Yapı, web sitenizdeki hesaplayıcıdan teklif aldım.\n\n` +
+        `Merhaba Mert Çatı, web sitenizdeki hesaplayıcıdan teklif aldım.\n\n` +
         `• Hizmet: ${serviceName}\n` +
         `• Alan: ${area} m²\n` +
         `• Malzeme Segmenti: ${qualityName}\n` +
